@@ -148,6 +148,16 @@ Oximite persists settings and extraction profiles in `FS_RANGE` (`board.rs`), a 
 - Once the machine returns to an idle state (`!state.is_busy()`), `machine.rs` applies deferred writes to RAM, sets section bits in `bus::FLASH_DIRTY`, and wakes `storage_task` to flush updated keys and emit `DeviceEvent::FlashSaved`.
 - Session brew temperature updates (`set_session_temp`, `Ambient::RamOnly`) apply to RAM immediately without touching flash.
 
+### Over-the-air update (OTA)
+
+See decision D-20. The flash holds two 1 MB slots: slot A at `XIP_BASE` runs, and slot B at `PARTITION_B_OFFSET` stages the new image. Constants live in `board.rs`.
+
+- The pure state machine is `ota.rs`. The flash and reboot code is `ota_flash.rs`. `storage_task.rs` owns both, so Core 0 alone touches flash.
+- `http_task.rs` forwards `/api/ota/*` requests to `storage_task` through a bounded channel. One `OTA_LOCK` allows one OTA request at a time.
+- `start` fixes size and SHA-256. `chunk` writes to slot B in order. The device refuses `apply` unless the SHA-256 of the received bytes matches. Before the copy, `storage_task` hashes slot B again as read from flash and aborts on a mismatch. It also refuses `apply` while `state.is_busy()`.
+- `apply` pauses Core 1. A RAM function copies slot B over slot A sector by sector, then calls the ROM reboot. Heater and pump PIO FIFOs stay empty, so both loads are off (D-04).
+- A power loss during the copy leaves slot A damaged. The Safe-boot path cannot repair it. Recovery needs a USB flash. Hardware-in-the-loop verification is still open.
+
 ## 6. Inter-core communication
 
 All cross-core communication is centralized in `bus.rs`:

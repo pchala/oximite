@@ -116,3 +116,52 @@ fn status_lines_error_mapping_and_json_response_encoding() {
         ["0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"; 32];
     assert_eq!(encode_json_response(&mut buf, &huge), None);
 }
+
+const SHA_HEX: &str = "b94d27b9934d3e08a52e52d7da7dabfac484efe37a5380ee9088f7ace2efcde9";
+
+#[test]
+fn routes_ota_requests() {
+    let start = format!("POST /api/ota/start?size=11&sha256={SHA_HEX} HTTP/1.1\r\n\r\n");
+    assert_eq!(
+        parse_ota_request(&start),
+        Ok(Some(OtaRoute::Start {
+            size: 11,
+            sha256: oximite_proto::sha256::parse_hex(SHA_HEX).unwrap()
+        }))
+    );
+    assert_eq!(
+        parse_ota_request("POST /api/ota/chunk?offset=4096 HTTP/1.1\r\n\r\n"),
+        Ok(Some(OtaRoute::Chunk { offset: 4096 }))
+    );
+    assert_eq!(
+        parse_ota_request("POST /api/ota/apply HTTP/1.1\r\n\r\n"),
+        Ok(Some(OtaRoute::Apply))
+    );
+    assert_eq!(
+        parse_ota_request("POST /api/ota/abort HTTP/1.1\r\n\r\n"),
+        Ok(Some(OtaRoute::Abort))
+    );
+    assert_eq!(
+        parse_ota_request("GET /api/ota/status HTTP/1.1\r\n\r\n"),
+        Ok(Some(OtaRoute::Status))
+    );
+}
+
+#[test]
+fn rejects_bad_ota_requests_and_ignores_other_paths() {
+    assert_eq!(
+        parse_ota_request("GET /api/telemetry HTTP/1.1\r\n\r\n"),
+        Ok(None)
+    );
+    for bad in [
+        "POST /api/ota/start?size=11 HTTP/1.1\r\n\r\n",
+        "POST /api/ota/start?size=11&sha256=zz HTTP/1.1\r\n\r\n",
+        "POST /api/ota/chunk?offset=-1 HTTP/1.1\r\n\r\n",
+    ] {
+        assert_eq!(parse_ota_request(bad), Err(HttpError::BadRequest));
+    }
+    assert_eq!(
+        parse_ota_request("GET /api/ota/apply HTTP/1.1\r\n\r\n"),
+        Err(HttpError::NotFound)
+    );
+}

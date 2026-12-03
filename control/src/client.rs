@@ -67,6 +67,18 @@ impl ClientHandle {
         self.http_port.store(port, Ordering::Relaxed);
     }
 
+    /// The device HTTP address, from the connected endpoint host and the HTTP port.
+    pub fn http_addr(&self) -> Result<SocketAddr, String> {
+        let endpoint = self
+            .store
+            .lock()
+            .map_err(|_| "store lock poisoned".to_string())?
+            .endpoint
+            .clone();
+        let (host, _) = split_endpoint(&endpoint);
+        resolve(&host, self.http_port.load(Ordering::Relaxed))
+    }
+
     pub fn connect(&self, addr: &str) {
         if let Ok(mut st) = self.store.lock() {
             st.endpoint = addr.trim().to_string();

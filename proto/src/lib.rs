@@ -9,3 +9,4 @@ pub use heapless;
 
 pub mod model;
 pub mod protocol;
+pub mod sha256;

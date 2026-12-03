@@ -10,6 +10,7 @@ use oximite_proto::model::{
 };
 
 use crate::client::ClientHandle;
+use crate::ota::{sha256_hex, upload_firmware, SharedProgress};
 use crate::plot::{render_comparison_panels, render_live_3panel, PlotViewport};
 use crate::store::{
     import_samples_jsonl, ControlStore, EventLogEntry, LoadedTrace, LogTag, ShotRecord,
@@ -42,6 +43,7 @@ pub enum AppTab {
     Tuning,
     ProfilesSweeps,
     ReplayCompare,
+    Firmware,
     EventLog,
 }
 
@@ -133,6 +135,11 @@ pub struct OximiteControlApp {
     log_newest_first: bool,
     log_show_raw: bool,
     log_view: LogView,
+
+    // Firmware update
+    fw_file: Option<(String, Arc<Vec<u8>>)>,
+    fw_progress: SharedProgress,
+    fw_uploading: bool,
 }
 
 pub fn apply_theme(ctx: &egui::Context) {
@@ -207,6 +214,9 @@ impl OximiteControlApp {
             log_newest_first: true,
             log_show_raw: false,
             log_view: LogView::default(),
+            fw_file: None,
+            fw_progress: SharedProgress::default(),
+            fw_uploading: false,
         }
     }
 
@@ -327,12 +337,111 @@ impl eframe::App for OximiteControlApp {
             AppTab::Tuning => self.render_tuning_tab(ui, &snap),
             AppTab::ProfilesSweeps => self.render_profiles_sweeps_tab(ui, &snap),
             AppTab::ReplayCompare => self.render_replay_tab(ui, &snap),
+            AppTab::Firmware => self.render_firmware_tab(ui),
             AppTab::EventLog => self.render_event_log_tab(ui),
         }
     }
 }
 
 impl OximiteControlApp {
+    fn render_firmware_tab(&mut self, ui: &mut egui::Ui) {
+        let progress = self
+            .fw_progress
+            .lock()
+            .map(|p| p.clone())
+            .unwrap_or_default();
+        if self.fw_uploading && (progress.finished || progress.error.is_some()) {
+            self.fw_uploading = false;
+        }
+        egui::CentralPanel::default()
+            .frame(
+                egui::Frame::new()
+                    .fill(COLOR_MAIN_BG)
+                    .inner_margin(MAIN_PANEL_MARGIN),
+            )
+            .show(ui, |ui| {
+                ui.label(RichText::new("Flash firmware").strong().size(14.0));
+                ui.label(
+                    RichText::new(
+                        "Uploads a .bin image over HTTP, checks SHA-256, then the device copies it and restarts. Do not upload while brewing.",
+                    )
+                    .color(COLOR_DIM_TEXT),
+                );
+                ui.add_space(8.0);
+                if ui
+                    .add_enabled(!self.fw_uploading, egui::Button::new("Choose image (.bin)"))
+                    .clicked()
+                {
+                    if let Some(p) = rfd::FileDialog::new().add_filter("BIN", &["bin"]).pick_file()
+                    {
+                        match std::fs::read(&p) {
+                            Ok(bytes) => {
+                                let name = p
+                                    .file_name()
+                                    .map(|n| n.to_string_lossy().into_owned())
+                                    .unwrap_or_default();
+                                self.fw_file = Some((name, Arc::new(bytes)));
+                                if let Ok(mut pr) = self.fw_progress.lock() {
+                                    *pr = Default::default();
+                                }
+                            }
+                            Err(e) => {
+                                if let Ok(mut pr) = self.fw_progress.lock() {
+                                    pr.error = Some(format!("read {}: {e}", p.display()));
+                                }
+                            }
+                        }
+                    }
+                }
+                if let Some((name, bytes)) = self.fw_file.clone() {
+                    ui.label(format!("{name}: {} bytes", bytes.len()));
+                    ui.label(
+                        RichText::new(format!("SHA-256 {}", sha256_hex(&bytes)))
+                            .monospace()
+                            .color(COLOR_DIM_TEXT),
+                    );
+                    let ready = self.client.is_connected() && !self.fw_uploading;
+                    if ui
+                        .add_enabled(ready, egui::Button::new("Upload and apply"))
+                        .clicked()
+                    {
+                        match self.client.http_addr() {
+                            Ok(addr) => {
+                                self.fw_uploading = true;
+                                let progress = self.fw_progress.clone();
+                                std::thread::spawn(move || {
+                                    let _ = upload_firmware(addr, &bytes, &progress);
+                                });
+                            }
+                            Err(e) => {
+                                if let Ok(mut pr) = self.fw_progress.lock() {
+                                    pr.error = Some(e);
+                                }
+                            }
+                        }
+                    }
+                    if !self.client.is_connected() {
+                        ui.label(RichText::new("Connect first.").color(COLOR_WARN));
+                    }
+                }
+                if progress.total > 0 {
+                    let frac = progress.sent as f32 / progress.total as f32;
+                    ui.add(egui::ProgressBar::new(frac).show_percentage());
+                }
+                if progress.finished {
+                    ui.label(
+                        RichText::new("Accepted. The device is restarting.").color(COLOR_GREEN),
+                    );
+                }
+                if let Some(e) = &progress.error {
+                    ui.label(RichText::new(e).color(COLOR_WARN));
+                }
+                if self.fw_uploading {
+                    ui.ctx().request_repaint();
+                }
+            });
+    }
+
     fn render_top_bar(&mut self, ui: &mut egui::Ui, snap: &Snapshot) {
         egui::Panel::top("top_nav")
             .frame(
@@ -357,6 +466,7 @@ impl OximiteControlApp {
                         (AppTab::Tuning, "PID & Tuning"),
                         (AppTab::ProfilesSweeps, "Profiles & Sweeps"),
                         (AppTab::ReplayCompare, "Replay & Compare"),
+                        (AppTab::Firmware, "Firmware"),
                         (AppTab::EventLog, "Event Log"),
                     ] {
                         if ui

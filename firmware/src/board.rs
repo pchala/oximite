@@ -15,6 +15,17 @@ pub const FLASH_SIZE: usize = 16 * 1024 * 1024;
 /// that backs settings and brew profiles.
 pub const FS_RANGE: core::ops::Range<u32> = (FLASH_SIZE as u32 - 64 * 1024)..(FLASH_SIZE as u32);
 
+/// XIP base address of the QSPI flash.
+pub const XIP_BASE: u32 = 0x1000_0000;
+/// Flash page (program unit) and sector (erase unit) sizes.
+pub const FLASH_PAGE_SIZE: usize = 256;
+pub const FLASH_SECTOR_SIZE: u32 = 4096;
+
+/// OTA slots. Slot A (offset 0) runs. Slot B stages the new image. See
+/// `docs/firmware.md` for the update flow.
+pub const PARTITION_SLOT_SIZE: u32 = 1024 * 1024;
+pub const PARTITION_B_OFFSET: u32 = PARTITION_SLOT_SIZE;
+
 /// Scratch/serialization buffer size for `sequential-storage` operations on
 /// [`FS_RANGE`].
 pub const FS_SCRATCH: usize = 1024;

@@ -18,6 +18,8 @@ pub mod http_codec;
 pub mod leds;
 #[path = "../../firmware/src/machine.rs"]
 pub mod machine;
+#[path = "../../firmware/src/ota.rs"]
+pub mod ota;
 #[path = "../../firmware/src/pid.rs"]
 pub mod pid;
 #[path = "../../firmware/src/sensors.rs"]

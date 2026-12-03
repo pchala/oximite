@@ -3,6 +3,7 @@
 use core::str::from_utf8;
 use oximite_proto::model::MAX_PROFILES;
 use oximite_proto::protocol::{parse_api_command, CmdError, ParsedCommand};
+use oximite_proto::sha256::parse_hex;
 use serde::Serialize;
 
 pub const JSON_OK_HEADER: &str =
@@ -139,6 +140,68 @@ pub fn encode_json_response<T: Serialize>(
     buf[..hdr.len()].copy_from_slice(hdr);
     let len = serde_json_core::to_slice(value, &mut buf[hdr.len()..]).ok()?;
     Some(hdr.len() + len)
+}
+
+/// OTA request, taken from the request line only. The chunk body is binary,
+/// so the caller reads it as bytes and never as UTF-8.
+#[derive(Debug, PartialEq, Eq)]
+pub enum OtaRoute {
+    Start { size: u32, sha256: [u8; 32] },
+    Chunk { offset: u32 },
+    Apply,
+    Abort,
+    Status,
+}
+
+/// JSON body of every OTA reply. `err` tells why the state machine refused a
+/// request or failed.
+#[derive(Serialize)]
+pub struct OtaStatusBody {
+    pub phase: &'static str,
+    pub offset: Option<u32>,
+    pub err: Option<&'static str>,
+}
+
+fn query_param<'a>(query: &'a str, name: &str) -> Option<&'a str> {
+    query
+        .split('&')
+        .filter_map(|pair| pair.split_once('='))
+        .find(|(key, _)| *key == name)
+        .map(|(_, value)| value)
+}
+
+fn numeric_param(query: &str, name: &str) -> Result<u32, HttpError> {
+    query_param(query, name)
+        .and_then(|v| v.parse().ok())
+        .ok_or(HttpError::BadRequest)
+}
+
+/// Routes `/api/ota/*`. Returns `Ok(None)` for any other path.
+pub fn parse_ota_request(head: &str) -> Result<Option<OtaRoute>, HttpError> {
+    let mut parts = head.lines().next().unwrap_or("").split(' ');
+    let (Some(method), Some(target)) = (parts.next(), parts.next()) else {
+        return Ok(None);
+    };
+    let Some(rest) = target.strip_prefix("/api/ota/") else {
+        return Ok(None);
+    };
+    let (name, query) = rest.split_once('?').unwrap_or((rest, ""));
+    let route = match (method, name) {
+        ("POST", "start") => OtaRoute::Start {
+            size: numeric_param(query, "size")?,
+            sha256: query_param(query, "sha256")
+                .and_then(parse_hex)
+                .ok_or(HttpError::BadRequest)?,
+        },
+        ("POST", "chunk") => OtaRoute::Chunk {
+            offset: numeric_param(query, "offset")?,
+        },
+        ("POST", "apply") => OtaRoute::Apply,
+        ("POST", "abort") => OtaRoute::Abort,
+        ("GET", "status") => OtaRoute::Status,
+        _ => return Err(HttpError::NotFound),
+    };
+    Ok(Some(route))
 }
 
 #[cfg(test)]

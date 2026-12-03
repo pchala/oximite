@@ -4,6 +4,7 @@
 //! `bus::FLASH_DIRTY` and delayed until `!state.is_busy()` so flash erases
 //! never stall an active brew shot.
 
+use embassy_futures::select::{select, Either};
 use embassy_rp::flash::{Async, Flash};
 use embassy_rp::peripherals::FLASH;
 use oximite_proto::model::{BrewProfile, Settings, MAX_PROFILES};
@@ -14,10 +15,12 @@ use serde::{de::DeserializeOwned, Serialize};
 
 use crate::board::{
     profile_flash_key, FLASH_KEY_MACHINE, FLASH_KEY_PUMP_PID, FLASH_KEY_TEMP_PID, FLASH_KEY_WIFI,
-    FLASH_SIZE, FS_RANGE, FS_SCRATCH,
+    FLASH_SIZE, FS_RANGE, FS_SCRATCH, PARTITION_B_OFFSET, XIP_BASE,
 };
 use crate::bus;
 use crate::machine::{plan_saves, SaveItem};
+use crate::ota::{self, OtaError, OtaManager};
+use crate::ota_flash::{self, OtaReply, OtaRequest, SlotWriter};
 
 pub type AppFlash = Flash<'static, FLASH, Async, FLASH_SIZE>;
 
@@ -172,30 +175,74 @@ async fn save_profile_slot(flash: &mut AppFlash, slot: u8) -> bool {
     }
 }
 
+fn handle_ota(ota: &mut OtaManager, flash: &mut AppFlash, req: OtaRequest) -> OtaReply {
+    match req {
+        OtaRequest::Start { size, sha256 } => ota.start(0, size, sha256).map(|_| ota.status()),
+        OtaRequest::Chunk(payload) => ota
+            .receive_chunk(&payload, &mut SlotWriter(flash))
+            .map(|(_, status)| status),
+        OtaRequest::Apply if bus::get_state().is_busy() => Err(OtaError::Busy),
+        OtaRequest::Apply => ota.apply().map(|()| ota.status()),
+        OtaRequest::Abort => {
+            ota.abort();
+            Ok(ota.status())
+        }
+        OtaRequest::Status => Ok(ota.status()),
+        OtaRequest::Reset => {
+            let (size, sha256) = ota.rebooting_image().ok_or(OtaError::NotReady)?;
+            if bus::get_state().is_busy() {
+                ota.abort();
+                return Err(OtaError::Busy);
+            }
+            // SAFETY: slot B is memory mapped and in range, because `size` was
+            // checked against `PARTITION_SLOT_SIZE` while the image arrived.
+            let staged = unsafe {
+                core::slice::from_raw_parts(
+                    (XIP_BASE + PARTITION_B_OFFSET) as *const u8,
+                    size as usize,
+                )
+            };
+            if !ota::image_matches(staged, &sha256) {
+                ota.abort();
+                return Err(OtaError::BadSha256);
+            }
+            // The PIO heater and triac programs turn off when their FIFOs stay empty.
+            embassy_rp::multicore::pause_core1();
+            // SAFETY: the image is verified, the machine is idle and core 1 is paused.
+            unsafe { ota_flash::apply_and_reset(size) }
+        }
+    }
+}
+
+async fn persist_dirty(flash: &mut AppFlash) {
+    let mask = bus::take_flash_dirty();
+    if mask == 0 {
+        return;
+    }
+    let mut ok = true;
+    for item in plan_saves(mask) {
+        ok &= save_item(flash, item).await;
+    }
+    if ok {
+        bus::push_event(DeviceEvent::FlashSaved);
+    } else {
+        defmt::warn!("One or more flash writes failed (mask={:#x})", mask);
+    }
+}
+
 #[embassy_executor::task]
 pub async fn storage_task(mut flash: AppFlash) {
     let mut state_rx = bus::MACHINE_STATE.receiver().unwrap();
+    let mut ota = OtaManager::new();
     loop {
-        bus::wait_flash_dirty().await;
-
-        while bus::get_state().is_busy() {
-            state_rx.changed().await;
-        }
-
-        let mask = bus::take_flash_dirty();
-        if mask == 0 {
-            continue;
-        }
-
-        let mut ok = true;
-        for item in plan_saves(mask) {
-            ok &= save_item(&mut flash, item).await;
-        }
-
-        if ok {
-            bus::push_event(DeviceEvent::FlashSaved);
-        } else {
-            defmt::warn!("One or more flash writes failed (mask={:#x})", mask);
+        match select(bus::wait_flash_dirty(), ota_flash::REQUESTS.receive()).await {
+            Either::First(()) => {
+                while bus::get_state().is_busy() {
+                    state_rx.changed().await;
+                }
+                persist_dirty(&mut flash).await;
+            }
+            Either::Second(req) => ota_flash::REPLIES.signal(handle_ota(&mut ota, &mut flash, req)),
         }
     }
 }

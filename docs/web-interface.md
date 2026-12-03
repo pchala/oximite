@@ -52,3 +52,18 @@ Core 1 runs an asynchronous HTTP/1.1 server (`http_task.rs` + pure `http_codec.r
   Returns saved profile slot headers as a JSON array (`[{"slot": 0, "name": "Standard"}, ...]`). REQ-16 sets the slot limit.
 - **`GET /api/profile/<slot>`**  
   Returns the full `BrewProfile` JSON object for slot `0..=9`, or `404 Not Found` if the slot is empty or out of range.
+
+### 5. Firmware update (OTA)
+
+See D-20 and [Firmware design](firmware.md). Every reply is JSON `{"phase": "idle|downloading|ready|failed|rebooting", "offset": N|null, "err": "..."|null}`.
+
+- **`POST /api/ota/start?size=<bytes>&sha256=<64 hex>`**  
+  Begins an upload to slot B.
+- **`POST /api/ota/chunk?offset=<bytes>`**  
+  Body is raw bytes, at most 1024. The offset MUST equal the next expected offset.
+- **`GET /api/ota/status`**  
+  Returns the phase. The phase is `ready` after the last chunk matches the SHA-256.
+- **`POST /api/ota/apply`**  
+  Copies slot B over slot A and reboots. The device refuses it while the machine is busy.
+- **`POST /api/ota/abort`**  
+  Drops the staged image.

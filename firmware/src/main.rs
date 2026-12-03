@@ -23,6 +23,8 @@ mod http_task;
 mod led_task;
 mod leds;
 mod machine;
+mod ota;
+mod ota_flash;
 mod pid;
 mod sensors;
 mod storage_task;
