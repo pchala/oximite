@@ -1,0 +1,1357 @@
+{
+ "comps": {
+  "C1": {
+   "ref": "C1",
+   "value": "3300uF/25V",
+   "footprint": "Capacitor_THT:CP_Radial_D12.5mm_P5.00mm"
+  },
+  "C4": {
+   "ref": "C4",
+   "value": "22nF X2",
+   "footprint": "Capacitor_THT:C_Rect_L13.0mm_W4.0mm_P10.00mm_FKS3_FKP3_MKS4"
+  },
+  "D1": {
+   "ref": "D1",
+   "value": "DF06S-T",
+   "footprint": "Diode_SMD:Diode_Bridge_OnSemi_SDIP-4L"
+  },
+  "D2": {
+   "ref": "D2",
+   "value": "APT1608SURCK",
+   "footprint": "LED_SMD:LED_0603_1608Metric"
+  },
+  "F1": {
+   "ref": "F1",
+   "value": "T4A 250V",
+   "footprint": "Fuse:Fuseholder_Clip-5x20mm_Keystone_3517_Inline_P23.11x6.76mm_D1.70mm_Horizontal"
+  },
+  "J1": {
+   "ref": "J1",
+   "value": "L in",
+   "footprint": "oximite:Spade_6.35mm_Keystone_1287"
+  },
+  "J2": {
+   "ref": "J2",
+   "value": "N in",
+   "footprint": "oximite:Spade_6.35mm_Keystone_1287"
+  },
+  "J5": {
+   "ref": "J5",
+   "value": "HEAT switched",
+   "footprint": "oximite:Spade_6.35mm_Keystone_1287"
+  },
+  "J7": {
+   "ref": "J7",
+   "value": "VALVE switched",
+   "footprint": "oximite:Spade_6.35mm_Keystone_1287"
+  },
+  "J9": {
+   "ref": "J9",
+   "value": "PUMP switched",
+   "footprint": "oximite:Spade_6.35mm_Keystone_1287"
+  },
+  "Q1": {
+   "ref": "Q1",
+   "value": "BTA16-600BWRG",
+   "footprint": "Package_TO_SOT_THT:TO-220-3_Vertical"
+  },
+  "Q2": {
+   "ref": "Q2",
+   "value": "BTA16-600BWRG",
+   "footprint": "Package_TO_SOT_THT:TO-220-3_Vertical"
+  },
+  "Q3": {
+   "ref": "Q3",
+   "value": "BTA16-600BWRG",
+   "footprint": "Package_TO_SOT_THT:TO-220-3_Vertical"
+  },
+  "R1": {
+   "ref": "R1",
+   "value": "1k",
+   "footprint": "Resistor_SMD:R_1206_3216Metric"
+  },
+  "R2": {
+   "ref": "R2",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric"
+  },
+  "R3": {
+   "ref": "R3",
+   "value": "120R",
+   "footprint": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "R4": {
+   "ref": "R4",
+   "value": "300R",
+   "footprint": "Resistor_SMD:R_1206_3216Metric"
+  },
+  "R5": {
+   "ref": "R5",
+   "value": "100R",
+   "footprint": "Resistor_SMD:R_1206_3216Metric"
+  },
+  "R7": {
+   "ref": "R7",
+   "value": "120R",
+   "footprint": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "R8": {
+   "ref": "R8",
+   "value": "300R",
+   "footprint": "Resistor_SMD:R_1206_3216Metric"
+  },
+  "R9": {
+   "ref": "R9",
+   "value": "100R",
+   "footprint": "Resistor_SMD:R_1206_3216Metric"
+  },
+  "R11": {
+   "ref": "R11",
+   "value": "120R",
+   "footprint": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "R12": {
+   "ref": "R12",
+   "value": "300R",
+   "footprint": "Resistor_SMD:R_1206_3216Metric"
+  },
+  "R13": {
+   "ref": "R13",
+   "value": "100R",
+   "footprint": "Resistor_SMD:R_1206_3216Metric"
+  },
+  "R14": {
+   "ref": "R14",
+   "value": "100R",
+   "footprint": "Resistor_SMD:R_1206_3216Metric"
+  },
+  "R25": {
+   "ref": "R25",
+   "value": "100R",
+   "footprint": "Resistor_SMD:R_1206_3216Metric"
+  },
+  "RV1": {
+   "ref": "RV1",
+   "value": "S14K275",
+   "footprint": "Varistor:RV_Disc_D16.5mm_W6.7mm_P7.5mm"
+  },
+  "T1": {
+   "ref": "T1",
+   "value": "BV EI 305 8022",
+   "footprint": "oximite:Transformer_Hahn_BV_EI_305"
+  },
+  "U1": {
+   "ref": "U1",
+   "value": "PC817",
+   "footprint": "Package_SO:SOP-4_4.4x2.6mm_P1.27mm"
+  },
+  "U2": {
+   "ref": "U2",
+   "value": "MOC3062SR2M",
+   "footprint": "Package_DIP:SMDIP-6_W9.53mm_Clearance8mm"
+  },
+  "U3": {
+   "ref": "U3",
+   "value": "MOC3062SR2M",
+   "footprint": "Package_DIP:SMDIP-6_W9.53mm_Clearance8mm"
+  },
+  "U4": {
+   "ref": "U4",
+   "value": "MOC3052SR2M",
+   "footprint": "Package_DIP:SMDIP-6_W9.53mm_Clearance8mm"
+  },
+  "C5": {
+   "ref": "C5",
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric"
+  },
+  "C6": {
+   "ref": "C6",
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric"
+  },
+  "C7": {
+   "ref": "C7",
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric"
+  },
+  "C8": {
+   "ref": "C8",
+   "value": "1nF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric"
+  },
+  "C9": {
+   "ref": "C9",
+   "value": "1nF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric"
+  },
+  "C10": {
+   "ref": "C10",
+   "value": "1nF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric"
+  },
+  "C11": {
+   "ref": "C11",
+   "value": "1nF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric"
+  },
+  "C12": {
+   "ref": "C12",
+   "value": "1nF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric"
+  },
+  "C13": {
+   "ref": "C13",
+   "value": "1nF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric"
+  },
+  "C14": {
+   "ref": "C14",
+   "value": "10nF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric"
+  },
+  "C15": {
+   "ref": "C15",
+   "value": "1nF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric"
+  },
+  "C16": {
+   "ref": "C16",
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric"
+  },
+  "J10": {
+   "ref": "J10",
+   "value": "Front panel",
+   "footprint": "Connector_JST:JST_XH_B8B-XH-A_1x08_P2.50mm_Vertical"
+  },
+  "J11": {
+   "ref": "J11",
+   "value": "Pressure",
+   "footprint": "Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical"
+  },
+  "J12": {
+   "ref": "J12",
+   "value": "NTC 100k",
+   "footprint": "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical"
+  },
+  "J13": {
+   "ref": "J13",
+   "value": "Flow",
+   "footprint": "Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical"
+  },
+  "R15": {
+   "ref": "R15",
+   "value": "1k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric"
+  },
+  "R16": {
+   "ref": "R16",
+   "value": "1k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric"
+  },
+  "R17": {
+   "ref": "R17",
+   "value": "1k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric"
+  },
+  "R18": {
+   "ref": "R18",
+   "value": "1k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric"
+  },
+  "R19": {
+   "ref": "R19",
+   "value": "330R",
+   "footprint": "Resistor_SMD:R_0603_1608Metric"
+  },
+  "R20": {
+   "ref": "R20",
+   "value": "1k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric"
+  },
+  "R21": {
+   "ref": "R21",
+   "value": "100k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric"
+  },
+  "R22": {
+   "ref": "R22",
+   "value": "1k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric"
+  },
+  "R23": {
+   "ref": "R23",
+   "value": "1k8",
+   "footprint": "Resistor_SMD:R_0603_1608Metric"
+  },
+  "R24": {
+   "ref": "R24",
+   "value": "1k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric"
+  },
+  "U5": {
+   "ref": "U5",
+   "value": "TSR 1-2450",
+   "footprint": "Converter_DCDC:Converter_DCDC_TRACO_TSR-1_THT"
+  },
+  "U6": {
+   "ref": "U6",
+   "value": "Pico Plus 2 W",
+   "footprint": "oximite:Pimoroni_Pico_Plus_2_W_Header_Mount"
+  }
+ },
+ "nets": {
+  "/+3V3": [
+   {
+    "ref": "C16",
+    "pin": "1",
+    "fn": ""
+   },
+   {
+    "ref": "C7",
+    "pin": "1",
+    "fn": ""
+   },
+   {
+    "ref": "J11",
+    "pin": "1",
+    "fn": "Pin_1_1"
+   },
+   {
+    "ref": "J13",
+    "pin": "1",
+    "fn": "Pin_1_1"
+   },
+   {
+    "ref": "R2",
+    "pin": "2",
+    "fn": ""
+   },
+   {
+    "ref": "R21",
+    "pin": "1",
+    "fn": ""
+   },
+   {
+    "ref": "R23",
+    "pin": "1",
+    "fn": ""
+   },
+   {
+    "ref": "U6",
+    "pin": "36",
+    "fn": "3V3_36"
+   }
+  ],
+  "/AC_Mains/HEAT_GATE": [
+   {
+    "ref": "Q1",
+    "pin": "3",
+    "fn": "G_3"
+   },
+   {
+    "ref": "R5",
+    "pin": "1",
+    "fn": ""
+   },
+   {
+    "ref": "U2",
+    "pin": "4",
+    "fn": ""
+   }
+  ],
+  "/AC_Mains/HEAT_MT1": [
+   {
+    "ref": "J5",
+    "pin": "1",
+    "fn": "Pin_1_1"
+   },
+   {
+    "ref": "Q1",
+    "pin": "1",
+    "fn": "A1_1"
+   },
+   {
+    "ref": "R5",
+    "pin": "2",
+    "fn": ""
+   }
+  ],
+  "/AC_Mains/HEAT_OPTO_LED_A": [
+   {
+    "ref": "R3",
+    "pin": "2",
+    "fn": ""
+   },
+   {
+    "ref": "U2",
+    "pin": "1",
+    "fn": ""
+   }
+  ],
+  "/AC_Mains/HEAT_OPTO_MT": [
+   {
+    "ref": "R4",
+    "pin": "2",
+    "fn": ""
+   },
+   {
+    "ref": "U2",
+    "pin": "6",
+    "fn": ""
+   }
+  ],
+  "/AC_Mains/L_FUSED": [
+   {
+    "ref": "F1",
+    "pin": "2",
+    "fn": ""
+   },
+   {
+    "ref": "Q1",
+    "pin": "2",
+    "fn": "A2_2"
+   },
+   {
+    "ref": "Q2",
+    "pin": "2",
+    "fn": "A2_2"
+   },
+   {
+    "ref": "Q3",
+    "pin": "2",
+    "fn": "A2_2"
+   },
+   {
+    "ref": "R12",
+    "pin": "1",
+    "fn": ""
+   },
+   {
+    "ref": "R14",
+    "pin": "1",
+    "fn": ""
+   },
+   {
+    "ref": "R4",
+    "pin": "1",
+    "fn": ""
+   },
+   {
+    "ref": "R8",
+    "pin": "1",
+    "fn": ""
+   },
+   {
+    "ref": "RV1",
+    "pin": "1",
+    "fn": ""
+   },
+   {
+    "ref": "T1",
+    "pin": "1",
+    "fn": "P1_1"
+   }
+  ],
+  "/AC_Mains/L_IN": [
+   {
+    "ref": "F1",
+    "pin": "1",
+    "fn": ""
+   },
+   {
+    "ref": "J1",
+    "pin": "1",
+    "fn": "Pin_1_1"
+   }
+  ],
+  "/AC_Mains/N": [
+   {
+    "ref": "J2",
+    "pin": "1",
+    "fn": "Pin_1_1"
+   },
+   {
+    "ref": "RV1",
+    "pin": "2",
+    "fn": ""
+   },
+   {
+    "ref": "T1",
+    "pin": "5",
+    "fn": "P2_5"
+   }
+  ],
+  "/AC_Mains/PUMP_GATE": [
+   {
+    "ref": "Q3",
+    "pin": "3",
+    "fn": "G_3"
+   },
+   {
+    "ref": "R13",
+    "pin": "1",
+    "fn": ""
+   },
+   {
+    "ref": "U4",
+    "pin": "4",
+    "fn": ""
+   }
+  ],
+  "/AC_Mains/PUMP_MT1": [
+   {
+    "ref": "C4",
+    "pin": "2",
+    "fn": ""
+   },
+   {
+    "ref": "J9",
+    "pin": "1",
+    "fn": "Pin_1_1"
+   },
+   {
+    "ref": "Q3",
+    "pin": "1",
+    "fn": "A1_1"
+   },
+   {
+    "ref": "R13",
+    "pin": "2",
+    "fn": ""
+   }
+  ],
+  "/AC_Mains/PUMP_OPTO_LED_A": [
+   {
+    "ref": "R11",
+    "pin": "2",
+    "fn": ""
+   },
+   {
+    "ref": "U4",
+    "pin": "1",
+    "fn": ""
+   }
+  ],
+  "/AC_Mains/PUMP_OPTO_MT": [
+   {
+    "ref": "R12",
+    "pin": "2",
+    "fn": ""
+   },
+   {
+    "ref": "U4",
+    "pin": "6",
+    "fn": ""
+   }
+  ],
+  "/AC_Mains/PUMP_SNUB": [
+   {
+    "ref": "C4",
+    "pin": "1",
+    "fn": ""
+   },
+   {
+    "ref": "R25",
+    "pin": "2",
+    "fn": ""
+   }
+  ],
+  "/AC_Mains/PUMP_SNUB_R": [
+   {
+    "ref": "R14",
+    "pin": "2",
+    "fn": ""
+   },
+   {
+    "ref": "R25",
+    "pin": "1",
+    "fn": ""
+   }
+  ],
+  "/AC_Mains/TR_SEC_A": [
+   {
+    "ref": "D1",
+    "pin": "3",
+    "fn": ""
+   },
+   {
+    "ref": "R1",
+    "pin": "1",
+    "fn": ""
+   },
+   {
+    "ref": "T1",
+    "pin": "7",
+    "fn": "S1_7"
+   }
+  ],
+  "/AC_Mains/TR_SEC_B": [
+   {
+    "ref": "D1",
+    "pin": "4",
+    "fn": ""
+   },
+   {
+    "ref": "D2",
+    "pin": "2",
+    "fn": "A_2"
+   },
+   {
+    "ref": "T1",
+    "pin": "9",
+    "fn": "S2_9"
+   },
+   {
+    "ref": "U1",
+    "pin": "2",
+    "fn": ""
+   }
+  ],
+  "/AC_Mains/VALVE_GATE": [
+   {
+    "ref": "Q2",
+    "pin": "3",
+    "fn": "G_3"
+   },
+   {
+    "ref": "R9",
+    "pin": "1",
+    "fn": ""
+   },
+   {
+    "ref": "U3",
+    "pin": "4",
+    "fn": ""
+   }
+  ],
+  "/AC_Mains/VALVE_MT1": [
+   {
+    "ref": "J7",
+    "pin": "1",
+    "fn": "Pin_1_1"
+   },
+   {
+    "ref": "Q2",
+    "pin": "1",
+    "fn": "A1_1"
+   },
+   {
+    "ref": "R9",
+    "pin": "2",
+    "fn": ""
+   }
+  ],
+  "/AC_Mains/VALVE_OPTO_LED_A": [
+   {
+    "ref": "R7",
+    "pin": "2",
+    "fn": ""
+   },
+   {
+    "ref": "U3",
+    "pin": "1",
+    "fn": ""
+   }
+  ],
+  "/AC_Mains/VALVE_OPTO_MT": [
+   {
+    "ref": "R8",
+    "pin": "2",
+    "fn": ""
+   },
+   {
+    "ref": "U3",
+    "pin": "6",
+    "fn": ""
+   }
+  ],
+  "/AC_Mains/ZC_LED_A": [
+   {
+    "ref": "D2",
+    "pin": "1",
+    "fn": "K_1"
+   },
+   {
+    "ref": "R1",
+    "pin": "2",
+    "fn": ""
+   },
+   {
+    "ref": "U1",
+    "pin": "1",
+    "fn": ""
+   }
+  ],
+  "/Control/+5V": [
+   {
+    "ref": "C6",
+    "pin": "1",
+    "fn": ""
+   },
+   {
+    "ref": "J10",
+    "pin": "1",
+    "fn": "Pin_1_1"
+   },
+   {
+    "ref": "U5",
+    "pin": "3",
+    "fn": "VO_3"
+   },
+   {
+    "ref": "U6",
+    "pin": "39",
+    "fn": "VSYS_39"
+   }
+  ],
+  "/Control/BTN_BREW": [
+   {
+    "ref": "C9",
+    "pin": "1",
+    "fn": ""
+   },
+   {
+    "ref": "R16",
+    "pin": "2",
+    "fn": ""
+   },
+   {
+    "ref": "U6",
+    "pin": "9",
+    "fn": "GPIO6_9"
+   }
+  ],
+  "/Control/BTN_BREW_CONN": [
+   {
+    "ref": "J10",
+    "pin": "5",
+    "fn": "Pin_5_5"
+   },
+   {
+    "ref": "R16",
+    "pin": "1",
+    "fn": ""
+   }
+  ],
+  "/Control/BTN_FLUSH": [
+   {
+    "ref": "C11",
+    "pin": "1",
+    "fn": ""
+   },
+   {
+    "ref": "R18",
+    "pin": "2",
+    "fn": ""
+   },
+   {
+    "ref": "U6",
+    "pin": "11",
+    "fn": "GPIO8_11"
+   }
+  ],
+  "/Control/BTN_FLUSH_CONN": [
+   {
+    "ref": "J10",
+    "pin": "7",
+    "fn": "Pin_7_7"
+   },
+   {
+    "ref": "R18",
+    "pin": "1",
+    "fn": ""
+   }
+  ],
+  "/Control/BTN_PWR": [
+   {
+    "ref": "C8",
+    "pin": "1",
+    "fn": ""
+   },
+   {
+    "ref": "R15",
+    "pin": "2",
+    "fn": ""
+   },
+   {
+    "ref": "U6",
+    "pin": "7",
+    "fn": "GPIO5_7"
+   }
+  ],
+  "/Control/BTN_PWR_CONN": [
+   {
+    "ref": "J10",
+    "pin": "4",
+    "fn": "Pin_4_4"
+   },
+   {
+    "ref": "R15",
+    "pin": "1",
+    "fn": ""
+   }
+  ],
+  "/Control/BTN_STEAM": [
+   {
+    "ref": "C10",
+    "pin": "1",
+    "fn": ""
+   },
+   {
+    "ref": "R17",
+    "pin": "2",
+    "fn": ""
+   },
+   {
+    "ref": "U6",
+    "pin": "10",
+    "fn": "GPIO7_10"
+   }
+  ],
+  "/Control/BTN_STEAM_CONN": [
+   {
+    "ref": "J10",
+    "pin": "6",
+    "fn": "Pin_6_6"
+   },
+   {
+    "ref": "R17",
+    "pin": "1",
+    "fn": ""
+   }
+  ],
+  "/Control/FLOW": [
+   {
+    "ref": "C15",
+    "pin": "1",
+    "fn": ""
+   },
+   {
+    "ref": "R24",
+    "pin": "2",
+    "fn": ""
+   },
+   {
+    "ref": "U6",
+    "pin": "20",
+    "fn": "GPIO15_20"
+   }
+  ],
+  "/Control/FLOW_CONN": [
+   {
+    "ref": "C14",
+    "pin": "1",
+    "fn": ""
+   },
+   {
+    "ref": "J13",
+    "pin": "2",
+    "fn": "Pin_2_2"
+   },
+   {
+    "ref": "R23",
+    "pin": "2",
+    "fn": ""
+   },
+   {
+    "ref": "R24",
+    "pin": "1",
+    "fn": ""
+   }
+  ],
+  "/Control/NTC_CONN": [
+   {
+    "ref": "J12",
+    "pin": "1",
+    "fn": "Pin_1_1"
+   },
+   {
+    "ref": "R21",
+    "pin": "2",
+    "fn": ""
+   },
+   {
+    "ref": "R22",
+    "pin": "1",
+    "fn": ""
+   }
+  ],
+  "/Control/NTC_SENSE": [
+   {
+    "ref": "C13",
+    "pin": "1",
+    "fn": ""
+   },
+   {
+    "ref": "R22",
+    "pin": "2",
+    "fn": ""
+   },
+   {
+    "ref": "U6",
+    "pin": "32",
+    "fn": "GP27_GPIO41_ADC1_32"
+   }
+  ],
+  "/Control/PRESSURE": [
+   {
+    "ref": "C12",
+    "pin": "1",
+    "fn": ""
+   },
+   {
+    "ref": "R20",
+    "pin": "2",
+    "fn": ""
+   },
+   {
+    "ref": "U6",
+    "pin": "31",
+    "fn": "GP26_GPIO40_ADC0_31"
+   }
+  ],
+  "/Control/PRESSURE_CONN": [
+   {
+    "ref": "J11",
+    "pin": "2",
+    "fn": "Pin_2_2"
+   },
+   {
+    "ref": "R20",
+    "pin": "1",
+    "fn": ""
+   }
+  ],
+  "/Control/WS2812_DATA": [
+   {
+    "ref": "R19",
+    "pin": "1",
+    "fn": ""
+   },
+   {
+    "ref": "U6",
+    "pin": "12",
+    "fn": "GPIO9_12"
+   }
+  ],
+  "/Control/WS2812_DATA_CONN": [
+   {
+    "ref": "J10",
+    "pin": "2",
+    "fn": "Pin_2_2"
+   },
+   {
+    "ref": "R19",
+    "pin": "2",
+    "fn": ""
+   }
+  ],
+  "/GND": [
+   {
+    "ref": "C1",
+    "pin": "2",
+    "fn": ""
+   },
+   {
+    "ref": "C10",
+    "pin": "2",
+    "fn": ""
+   },
+   {
+    "ref": "C11",
+    "pin": "2",
+    "fn": ""
+   },
+   {
+    "ref": "C12",
+    "pin": "2",
+    "fn": ""
+   },
+   {
+    "ref": "C13",
+    "pin": "2",
+    "fn": ""
+   },
+   {
+    "ref": "C14",
+    "pin": "2",
+    "fn": ""
+   },
+   {
+    "ref": "C15",
+    "pin": "2",
+    "fn": ""
+   },
+   {
+    "ref": "C16",
+    "pin": "2",
+    "fn": ""
+   },
+   {
+    "ref": "C5",
+    "pin": "2",
+    "fn": ""
+   },
+   {
+    "ref": "C6",
+    "pin": "2",
+    "fn": ""
+   },
+   {
+    "ref": "C7",
+    "pin": "2",
+    "fn": ""
+   },
+   {
+    "ref": "C8",
+    "pin": "2",
+    "fn": ""
+   },
+   {
+    "ref": "C9",
+    "pin": "2",
+    "fn": ""
+   },
+   {
+    "ref": "D1",
+    "pin": "2",
+    "fn": "-_2"
+   },
+   {
+    "ref": "J10",
+    "pin": "3",
+    "fn": "Pin_3_3"
+   },
+   {
+    "ref": "J10",
+    "pin": "8",
+    "fn": "Pin_8_8"
+   },
+   {
+    "ref": "J11",
+    "pin": "3",
+    "fn": "Pin_3_3"
+   },
+   {
+    "ref": "J12",
+    "pin": "2",
+    "fn": "Pin_2_2"
+   },
+   {
+    "ref": "J13",
+    "pin": "3",
+    "fn": "Pin_3_3"
+   },
+   {
+    "ref": "U1",
+    "pin": "3",
+    "fn": ""
+   },
+   {
+    "ref": "U2",
+    "pin": "2",
+    "fn": ""
+   },
+   {
+    "ref": "U3",
+    "pin": "2",
+    "fn": ""
+   },
+   {
+    "ref": "U4",
+    "pin": "2",
+    "fn": ""
+   },
+   {
+    "ref": "U5",
+    "pin": "2",
+    "fn": "GND_2"
+   },
+   {
+    "ref": "U6",
+    "pin": "13",
+    "fn": "GND_13"
+   },
+   {
+    "ref": "U6",
+    "pin": "18",
+    "fn": "GND_18"
+   },
+   {
+    "ref": "U6",
+    "pin": "23",
+    "fn": "GND_23"
+   },
+   {
+    "ref": "U6",
+    "pin": "28",
+    "fn": "GND_28"
+   },
+   {
+    "ref": "U6",
+    "pin": "3",
+    "fn": "GND_3"
+   },
+   {
+    "ref": "U6",
+    "pin": "33",
+    "fn": "AGND_33"
+   },
+   {
+    "ref": "U6",
+    "pin": "38",
+    "fn": "GND_38"
+   },
+   {
+    "ref": "U6",
+    "pin": "8",
+    "fn": "GND_8"
+   }
+  ],
+  "/HEAT_CTL": [
+   {
+    "ref": "R3",
+    "pin": "1",
+    "fn": ""
+   },
+   {
+    "ref": "U6",
+    "pin": "4",
+    "fn": "GPIO2_4"
+   }
+  ],
+  "/PUMP_CTL": [
+   {
+    "ref": "R11",
+    "pin": "1",
+    "fn": ""
+   },
+   {
+    "ref": "U6",
+    "pin": "1",
+    "fn": "GPIO0_1"
+   }
+  ],
+  "/VALVE_CTL": [
+   {
+    "ref": "R7",
+    "pin": "1",
+    "fn": ""
+   },
+   {
+    "ref": "U6",
+    "pin": "5",
+    "fn": "GPIO3_5"
+   }
+  ],
+  "/VUNREG": [
+   {
+    "ref": "C1",
+    "pin": "1",
+    "fn": ""
+   },
+   {
+    "ref": "C5",
+    "pin": "1",
+    "fn": ""
+   },
+   {
+    "ref": "D1",
+    "pin": "1",
+    "fn": "+_1"
+   },
+   {
+    "ref": "U5",
+    "pin": "1",
+    "fn": "VI_1"
+   }
+  ],
+  "/ZC": [
+   {
+    "ref": "R2",
+    "pin": "1",
+    "fn": ""
+   },
+   {
+    "ref": "U1",
+    "pin": "4",
+    "fn": ""
+   },
+   {
+    "ref": "U6",
+    "pin": "14",
+    "fn": "GPIO10_14"
+   }
+  ],
+  "unconnected-(U2-NC-Pad3)": [
+   {
+    "ref": "U2",
+    "pin": "3",
+    "fn": "NC_3"
+   }
+  ],
+  "unconnected-(U2-NC-Pad5)": [
+   {
+    "ref": "U2",
+    "pin": "5",
+    "fn": "NC_5"
+   }
+  ],
+  "unconnected-(U3-NC-Pad3)": [
+   {
+    "ref": "U3",
+    "pin": "3",
+    "fn": "NC_3"
+   }
+  ],
+  "unconnected-(U3-NC-Pad5)": [
+   {
+    "ref": "U3",
+    "pin": "5",
+    "fn": "NC_5"
+   }
+  ],
+  "unconnected-(U4-NC-Pad3)": [
+   {
+    "ref": "U4",
+    "pin": "3",
+    "fn": "NC_3"
+   }
+  ],
+  "unconnected-(U4-NC-Pad5)": [
+   {
+    "ref": "U4",
+    "pin": "5",
+    "fn": "NC_5"
+   }
+  ],
+  "unconnected-(U6-3V3_EN-Pad37)": [
+   {
+    "ref": "U6",
+    "pin": "37",
+    "fn": "3V3_EN_37"
+   }
+  ],
+  "unconnected-(U6-ADC_VREF-Pad35)": [
+   {
+    "ref": "U6",
+    "pin": "35",
+    "fn": "ADC_VREF_35"
+   }
+  ],
+  "unconnected-(U6-GP28_GPIO42_ADC2-Pad34)": [
+   {
+    "ref": "U6",
+    "pin": "34",
+    "fn": "GP28_GPIO42_ADC2_34"
+   }
+  ],
+  "unconnected-(U6-GPIO1-Pad2)": [
+   {
+    "ref": "U6",
+    "pin": "2",
+    "fn": "GPIO1_2"
+   }
+  ],
+  "unconnected-(U6-GPIO4-Pad6)": [
+   {
+    "ref": "U6",
+    "pin": "6",
+    "fn": "GPIO4_6"
+   }
+  ],
+  "unconnected-(U6-GPIO11-Pad15)": [
+   {
+    "ref": "U6",
+    "pin": "15",
+    "fn": "GPIO11_15"
+   }
+  ],
+  "unconnected-(U6-GPIO12-Pad16)": [
+   {
+    "ref": "U6",
+    "pin": "16",
+    "fn": "GPIO12_16"
+   }
+  ],
+  "unconnected-(U6-GPIO13-Pad17)": [
+   {
+    "ref": "U6",
+    "pin": "17",
+    "fn": "GPIO13_17"
+   }
+  ],
+  "unconnected-(U6-GPIO14-Pad19)": [
+   {
+    "ref": "U6",
+    "pin": "19",
+    "fn": "GPIO14_19"
+   }
+  ],
+  "unconnected-(U6-GPIO16-Pad21)": [
+   {
+    "ref": "U6",
+    "pin": "21",
+    "fn": "GPIO16_21"
+   }
+  ],
+  "unconnected-(U6-GPIO17-Pad22)": [
+   {
+    "ref": "U6",
+    "pin": "22",
+    "fn": "GPIO17_22"
+   }
+  ],
+  "unconnected-(U6-GPIO18-Pad24)": [
+   {
+    "ref": "U6",
+    "pin": "24",
+    "fn": "GPIO18_24"
+   }
+  ],
+  "unconnected-(U6-GPIO19-Pad25)": [
+   {
+    "ref": "U6",
+    "pin": "25",
+    "fn": "GPIO19_25"
+   }
+  ],
+  "unconnected-(U6-GPIO20-Pad26)": [
+   {
+    "ref": "U6",
+    "pin": "26",
+    "fn": "GPIO20_26"
+   }
+  ],
+  "unconnected-(U6-GPIO21-Pad27)": [
+   {
+    "ref": "U6",
+    "pin": "27",
+    "fn": "GPIO21_27"
+   }
+  ],
+  "unconnected-(U6-GPIO22-Pad29)": [
+   {
+    "ref": "U6",
+    "pin": "29",
+    "fn": "GPIO22_29"
+   }
+  ],
+  "unconnected-(U6-RUN-Pad30)": [
+   {
+    "ref": "U6",
+    "pin": "30",
+    "fn": "RUN_30"
+   }
+  ],
+  "unconnected-(U6-VBUS-Pad40)": [
+   {
+    "ref": "U6",
+    "pin": "40",
+    "fn": "VBUS_40"
+   }
+  ]
+ }
+}
