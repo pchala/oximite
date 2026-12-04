@@ -1,0 +1,1 @@
+const c=(await eda.pcb_PrimitiveComponent.getAll()).find(x=>x.getState_Designator()==='T1'); const cm=c.getState_Component(); const o={cm}; o.d=await eda.lib_Device.get(cm.uuid,cm.libraryUuid); o.pads=c.getState_Pads?(await c.getState_Pads()).map(p=>p.getState_PadNumber()):null; return o;  

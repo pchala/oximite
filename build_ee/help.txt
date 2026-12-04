@@ -1,0 +1,41 @@
+
+EasyEDA Pro 4.1.123.e61f456f
+
+Usage:
+  easyeda-pro <command> [options]
+  easyeda-pro [global flags]
+
+Commands:
+  activate          Bring the server window up and focus it
+  open              Open a project and return its session id; .eprj3 folder projects stay in two-way sync with the editor (disk edits reload automatically, editor saves land on disk automatically); without --path open a bare editor (visible window; --headless for a hidden render)
+  stop              Gracefully stop the server
+  doctor            Probe the endpoint and report its identity
+  session/          Manage sessions (every editor window has one: opened by this CLI, or opened by the user in the GUI)
+    list            List sessions (each with origin cli/user, the project path and the window title)
+    close           Close any session. For CLI-opened visible windows it ends the session but leaves the window open and usable (pass --destroy to close the window too); windows the user opened are destroyed (the session ends; use `session abort` to also drop it from the list)
+    abort           Force-kill a session (last resort; unsaved edits in its window are lost): closes the window even when visible and removes the session from the list; works on windows the user opened too (the only way to drop a stuck one); prefer `session close`
+  mode/             Manage the run mode (query the current one; switch between offline and half-offline; online is fixed and cannot be switched)
+    switch          Switch the run mode between offline and half-offline (takes effect immediately: no restart, no window reload, and in-flight invocations keep running; the new mode is persisted to config.json and kept after restart). The switch is global: every open window changes at once (per-window switching is not supported). Online mode cannot be switched (neither as target nor while it is the current mode)
+    query           Report the current run mode (offline / half_offline / online)
+  invoke            Invoke a registered function by extension id + name (source runs on the editor command space; extUuid defaults to eda). ok:true means the code ran, not that the operation succeeded
+  functions         List extensions known to the session (editor command space extension index)
+  doc/              Query the editor API reference (eda / external / format)
+    api             Query the eda namespace (static editor API) progressively (surface / class / method), or find them by keyword with --search
+    external        Query the external namespace (extension-injected API; requires a session) progressively (group / interface)
+    format          Query the format namespace (design format reference) progressively (surface / type), or find types by keyword with --search
+  format/           Format-data utilities (validate eprj3 source you are writing)
+    validate        Validate a complete eprj3 source text file (any extension, e.g. .esch2/.epcb2/.epan2) after generating or editing it: structure, JSON, document headers, required fields, cross-atom references and grouping; run this before opening/saving so write-time defects surface with line/field/hint
+
+Global flags:
+  --help              Show help for any command:
+    easyeda-pro <command> --help
+  --search <query>    Fuzzy-search commands when unsure of the name:
+    easyeda-pro --search <query>
+  --mcp stdio|http    Start MCP server (details: easyeda-pro --mcp --help):
+    easyeda-pro --mcp http --port 3030
+
+Invocation notes:
+  PowerShell does not capture the stdout of this program. Do not use:
+    $x = & easyeda-pro --help      -> empty
+    & easyeda-pro --help > out.txt -> empty file
+  Use a pipe (`| Out-String`) or Start-Process -Wait -RedirectStandardOutput instead.

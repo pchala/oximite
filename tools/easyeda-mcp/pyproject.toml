@@ -1,0 +1,16 @@
+[project]
+name = "easyeda-mcp"
+version = "0.1.0"
+description = "MCP server that drives EasyEDA Pro through its CLI"
+requires-python = ">=3.10"
+dependencies = ["mcp>=1.2"]
+
+[project.scripts]
+easyeda-mcp = "easyeda_mcp.server:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["easyeda_mcp"]

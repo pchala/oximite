@@ -1,0 +1,24 @@
+await eda.dmt_EditorControl.openDocument('43af0b21ea7d8816');
+await new Promise(r => setTimeout(r, 2500));
+const out = {};
+const comps = Array.from(await eda.sch_PrimitiveComponent.getAll());
+const u = comps.find(c => c.getState_Designator() === 'D1');
+out.d1 = { keys: Object.getOwnPropertyNames(Object.getPrototypeOf(u)).filter(n => n.startsWith('getState')).join(','), id: u.primitiveId || u.getState_PrimitiveId() };
+const pins = Array.from(await eda.sch_PrimitiveComponent.getAllPinsByPrimitiveId(out.d1.id));
+out.pins = pins.map(p => [p.getState_PinNumber(), p.getState_X(), p.getState_Y()]);
+const wires = Array.from(await eda.sch_PrimitiveWire.getAll());
+out.nw = wires.length;
+const near = [];
+for (const w of wires) { const l = w.getState_Line(); const a = Array.isArray(l[0]) ? l.flat() : l;
+  if (pins.some(p => Math.abs(a[0] - p.getState_X()) < 1 && Math.abs(a[1] - p.getState_Y()) < 1)) near.push({ a, net: w.getState_Net() }); }
+out.near = near;
+const at = Array.from(await eda.sch_PrimitiveAttribute.getAll());
+out.lbl = at.filter(x => near.some(n => Math.abs(x.getState_X() - n.a[2]) < 3 && Math.abs(x.getState_Y() - n.a[3]) < 3)).map(x => [x.getState_Key(), x.getState_Value(), x.getState_ParentPrimitiveId()]);
+await eda.dmt_EditorControl.openDocument('8a20eefaf240cbfb');
+await new Promise(r => setTimeout(r, 2500));
+const pc = Array.from(await eda.pcb_PrimitiveComponent.getAll()).find(c => c.getState_Designator() === 'D1');
+out.pcbKeys = Object.getOwnPropertyNames(Object.getPrototypeOf(pc)).filter(n => n.startsWith('getState')).join(',');
+const pp = await eda.pcb_PrimitiveComponent.getAllPinsByPrimitiveId(pc.getState_PrimitiveId());
+out.pads = Array.from(pp || []).map(p => [p.getState_PadNumber(), p.getState_Net()]);
+out.layer = pc.getState_Layer ? pc.getState_Layer() : null;
+return JSON.stringify(out).slice(0, 3500);

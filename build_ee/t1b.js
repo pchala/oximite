@@ -1,0 +1,1 @@
+const c=(await eda.pcb_PrimitiveComponent.getAll()).find(x=>x.getState_Designator()==='T1'); const fp=c.getState_Footprint(); const s=String(await eda.lib_Footprint.getDocumentSource(fp.uuid, fp.libraryUuid)); return {n:s.length, lines:s.split('\n').filter(l=>/"PAD"|"POLY"|"ATTR"|"LINE"|"CIRCLE"/.test(l)).map(l=>l.slice(0,400))};  

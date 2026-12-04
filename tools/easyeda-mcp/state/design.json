@@ -1,0 +1,677 @@
+{
+ "groups": [
+  {
+   "name": "Mains entry",
+   "refs": [
+    "J1",
+    "J2",
+    "T1"
+   ]
+  },
+  {
+   "name": "Heater triac",
+   "refs": [
+    "U2",
+    "R3",
+    "R4",
+    "Q1",
+    "R5",
+    "J5"
+   ]
+  },
+  {
+   "name": "Valve triac",
+   "refs": [
+    "U3",
+    "R7",
+    "R8",
+    "Q2",
+    "R9",
+    "J7"
+   ]
+  },
+  {
+   "name": "Pump triac",
+   "refs": [
+    "U4",
+    "R11",
+    "R12",
+    "Q3",
+    "R13",
+    "R25",
+    "C4",
+    "J9"
+   ]
+  },
+  {
+   "name": "Zero cross",
+   "refs": [
+    "U1",
+    "R1",
+    "D2",
+    "R2"
+   ]
+  },
+  {
+   "name": "Power supply",
+   "refs": [
+    "D1",
+    "C1",
+    "C5",
+    "U5",
+    "C6",
+    "C2"
+   ]
+  },
+  {
+   "name": "MCU",
+   "refs": [
+    "U6",
+    "C7",
+    "C16"
+   ]
+  },
+  {
+   "name": "Front panel input",
+   "refs": [
+    "J10",
+    "R16",
+    "R15",
+    "C8",
+    "D3",
+    "R19"
+   ]
+  },
+  {
+   "name": "Snap-off front panel",
+   "refs": [
+    "J14",
+    "R30",
+    "R31",
+    "R32",
+    "R33",
+    "R34",
+    "J15",
+    "J16",
+    "D4",
+    "D5"
+   ]
+  },
+  {
+   "name": "Sensors",
+   "refs": [
+    "J11",
+    "R20",
+    "C12",
+    "J12",
+    "R21",
+    "R22",
+    "C13",
+    "J13",
+    "R23",
+    "R24",
+    "C14",
+    "C15"
+   ]
+  }
+ ],
+ "parts": {
+  "C1": {
+   "value": "3300uF/25V",
+   "lcsc": "C45068",
+   "pins": {
+    "2": "GND",
+    "1": "VUNREG"
+   }
+  },
+  "C4": {
+   "value": "22nF X2",
+   "lcsc": "C489074",
+   "pins": {
+    "2": "PUMP_MT1",
+    "1": "PUMP_SNUB"
+   }
+  },
+  "D1": {
+   "value": "DF06S-T",
+   "q": "DF06S-T",
+   "pins": {
+    "2": "TR_SEC_A",
+    "4": "TR_SEC_B",
+    "3": "GND",
+    "1": "VUNREG"
+   }
+  },
+  "D2": {
+   "value": "APT1608SURCK",
+   "lcsc": "C5875723",
+   "pins": {
+    "2": "TR_SEC_B",
+    "1": "ZC_LED_A"
+   }
+  },
+  "J1": {
+   "value": "L in",
+   "lcsc": "C5167016",
+   "pins": {
+    "1": "L",
+    "2": "L"
+   }
+  },
+  "J2": {
+   "value": "N in",
+   "lcsc": "C5167016",
+   "pins": {
+    "1": "N",
+    "2": "N"
+   }
+  },
+  "J5": {
+   "value": "HEAT switched",
+   "lcsc": "C5167016",
+   "pins": {
+    "1": "HEAT_MT1",
+    "2": "HEAT_MT1"
+   }
+  },
+  "J7": {
+   "value": "VALVE switched",
+   "lcsc": "C5167016",
+   "pins": {
+    "1": "VALVE_MT1",
+    "2": "VALVE_MT1"
+   }
+  },
+  "J9": {
+   "value": "PUMP switched",
+   "lcsc": "C5167016",
+   "pins": {
+    "1": "PUMP_MT1",
+    "2": "PUMP_MT1"
+   }
+  },
+  "Q1": {
+   "value": "BTA16-600BWRG",
+   "lcsc": "C7471857",
+   "pins": {
+    "3": "HEAT_GATE",
+    "1": "HEAT_MT1",
+    "2": "L"
+   }
+  },
+  "Q2": {
+   "value": "BTA16-600BWRG",
+   "lcsc": "C7471857",
+   "pins": {
+    "3": "VALVE_GATE",
+    "1": "VALVE_MT1",
+    "2": "L"
+   }
+  },
+  "Q3": {
+   "value": "BTA16-600BWRG",
+   "lcsc": "C7471857",
+   "pins": {
+    "3": "PUMP_GATE",
+    "1": "PUMP_MT1",
+    "2": "L"
+   }
+  },
+  "R1": {
+   "value": "1k",
+   "lcsc": "C21190",
+   "pins": {
+    "1": "TR_SEC_A",
+    "2": "ZC_LED_A"
+   }
+  },
+  "R2": {
+   "value": "10k",
+   "lcsc": "C25804",
+   "pins": {
+    "2": "+3V3",
+    "1": "ZC"
+   }
+  },
+  "R3": {
+   "value": "120R",
+   "lcsc": "C22787",
+   "pins": {
+    "2": "HEAT_OPTO_LED_A",
+    "1": "HEAT_CTL"
+   }
+  },
+  "R4": {
+   "value": "300R",
+   "lcsc": "C23025",
+   "pins": {
+    "2": "HEAT_OPTO_MT",
+    "1": "L"
+   }
+  },
+  "R5": {
+   "value": "100R",
+   "lcsc": "C22775",
+   "pins": {
+    "1": "HEAT_GATE",
+    "2": "HEAT_MT1"
+   }
+  },
+  "R7": {
+   "value": "120R",
+   "lcsc": "C22787",
+   "pins": {
+    "2": "VALVE_OPTO_LED_A",
+    "1": "VALVE_CTL"
+   }
+  },
+  "R8": {
+   "value": "300R",
+   "lcsc": "C23025",
+   "pins": {
+    "2": "VALVE_OPTO_MT",
+    "1": "L"
+   }
+  },
+  "R9": {
+   "value": "100R",
+   "lcsc": "C22775",
+   "pins": {
+    "1": "VALVE_GATE",
+    "2": "VALVE_MT1"
+   }
+  },
+  "R11": {
+   "value": "120R",
+   "lcsc": "C22787",
+   "pins": {
+    "2": "PUMP_OPTO_LED_A",
+    "1": "PUMP_CTL"
+   }
+  },
+  "R12": {
+   "value": "300R",
+   "lcsc": "C23025",
+   "pins": {
+    "2": "PUMP_OPTO_MT",
+    "1": "L"
+   }
+  },
+  "R13": {
+   "value": "100R",
+   "lcsc": "C22775",
+   "pins": {
+    "1": "PUMP_GATE",
+    "2": "PUMP_MT1"
+   }
+  },
+  "R25": {
+   "value": "100R 1W",
+   "lcsc": "C2842988",
+   "pins": {
+    "1": "L",
+    "2": "PUMP_SNUB"
+   }
+  },
+  "T1": {
+   "value": "BV EI 305 8022",
+   "q": "IF-30-12",
+   "pins": {
+    "2": "N",
+    "3": "TR_SEC_A",
+    "4": "TR_SEC_B",
+    "1": "L"
+   }
+  },
+  "U1": {
+   "value": "PC817",
+   "lcsc": "C20612591",
+   "pins": {
+    "2": "TR_SEC_B",
+    "1": "ZC_LED_A",
+    "3": "GND",
+    "4": "ZC"
+   }
+  },
+  "U2": {
+   "value": "MOC3062SR2M",
+   "lcsc": "C22469446",
+   "pins": {
+    "4": "HEAT_GATE",
+    "1": "HEAT_OPTO_LED_A",
+    "6": "HEAT_OPTO_MT",
+    "2": "GND"
+   }
+  },
+  "U3": {
+   "value": "MOC3062SR2M",
+   "lcsc": "C22469446",
+   "pins": {
+    "4": "VALVE_GATE",
+    "1": "VALVE_OPTO_LED_A",
+    "6": "VALVE_OPTO_MT",
+    "2": "GND"
+   }
+  },
+  "U4": {
+   "value": "MOC3052SR2M",
+   "lcsc": "C3014301",
+   "pins": {
+    "4": "PUMP_GATE",
+    "1": "PUMP_OPTO_LED_A",
+    "6": "PUMP_OPTO_MT",
+    "2": "GND"
+   }
+  },
+  "C5": {
+   "value": "100nF",
+   "lcsc": "C14663",
+   "pins": {
+    "2": "GND",
+    "1": "VUNREG"
+   }
+  },
+  "C6": {
+   "value": "100nF",
+   "lcsc": "C14663",
+   "pins": {
+    "1": "+5V",
+    "2": "GND"
+   }
+  },
+  "C7": {
+   "value": "100nF",
+   "lcsc": "C14663",
+   "pins": {
+    "1": "+3V3",
+    "2": "GND"
+   }
+  },
+  "C8": {
+   "value": "1nF",
+   "lcsc": "C1588",
+   "pins": {
+    "2": "GND",
+    "1": "BTN_LADDER"
+   }
+  },
+  "C12": {
+   "value": "1nF",
+   "lcsc": "C1588",
+   "pins": {
+    "1": "PRESSURE",
+    "2": "GND"
+   }
+  },
+  "C13": {
+   "value": "1nF",
+   "lcsc": "C1588",
+   "pins": {
+    "1": "NTC_SENSE",
+    "2": "GND"
+   }
+  },
+  "C14": {
+   "value": "10nF",
+   "lcsc": "C57112",
+   "pins": {
+    "1": "FLOW_CONN",
+    "2": "GND"
+   }
+  },
+  "C15": {
+   "value": "1nF",
+   "lcsc": "C1588",
+   "pins": {
+    "1": "FLOW",
+    "2": "GND"
+   }
+  },
+  "C16": {
+   "value": "100nF",
+   "lcsc": "C14663",
+   "pins": {
+    "1": "+3V3",
+    "2": "GND"
+   }
+  },
+  "J10": {
+   "value": "Front panel 4P",
+   "q": "HX-XH2.54-4PZZ",
+   "pins": {
+    "1": "+5V",
+    "3": "WS2812_DATA_CONN",
+    "2": "GND",
+    "4": "BTN_LADDER_CONN"
+   }
+  },
+  "J11": {
+   "value": "Pressure",
+   "lcsc": "C42391661",
+   "pins": {
+    "1": "+3V3",
+    "2": "PRESSURE_CONN",
+    "3": "GND"
+   }
+  },
+  "J12": {
+   "value": "NTC 100k",
+   "q": "HX-XH2.54-2PZZ",
+   "pins": {
+    "1": "NTC_CONN",
+    "2": "GND"
+   }
+  },
+  "J13": {
+   "value": "Flow",
+   "lcsc": "C42391661",
+   "pins": {
+    "1": "+3V3",
+    "2": "FLOW_CONN",
+    "3": "GND"
+   }
+  },
+  "R15": {
+   "value": "10k",
+   "lcsc": "C25804",
+   "pins": {
+    "1": "+3V3",
+    "2": "BTN_LADDER"
+   }
+  },
+  "R16": {
+   "value": "1k",
+   "lcsc": "C21190",
+   "pins": {
+    "1": "BTN_LADDER_CONN",
+    "2": "BTN_LADDER"
+   }
+  },
+  "R19": {
+   "value": "330R",
+   "lcsc": "C23138",
+   "pins": {
+    "1": "WS2812_DATA",
+    "2": "WS2812_DATA_CONN"
+   }
+  },
+  "R20": {
+   "value": "1k",
+   "lcsc": "C21190",
+   "pins": {
+    "2": "PRESSURE",
+    "1": "PRESSURE_CONN"
+   }
+  },
+  "R21": {
+   "value": "100k",
+   "lcsc": "C25803",
+   "pins": {
+    "1": "+3V3",
+    "2": "NTC_CONN"
+   }
+  },
+  "R22": {
+   "value": "1k",
+   "lcsc": "C21190",
+   "pins": {
+    "1": "NTC_CONN",
+    "2": "NTC_SENSE"
+   }
+  },
+  "R23": {
+   "value": "1k8",
+   "lcsc": "C4177",
+   "pins": {
+    "1": "+3V3",
+    "2": "FLOW_CONN"
+   }
+  },
+  "R24": {
+   "value": "1k",
+   "lcsc": "C21190",
+   "pins": {
+    "2": "FLOW",
+    "1": "FLOW_CONN"
+   }
+  },
+  "U5": {
+   "value": "TSR 1-2450",
+   "lcsc": "C19188491",
+   "pins": {
+    "3": "+5V",
+    "2": "GND",
+    "1": "VUNREG"
+   }
+  },
+  "U6": {
+   "value": "Pico Plus 2 W",
+   "q": "Raspberry Pi Pico 2W",
+   "pins": {
+    "36": "+3V3",
+    "39": "+5V",
+    "20": "FLOW",
+    "32": "NTC_SENSE",
+    "31": "PRESSURE",
+    "12": "WS2812_DATA",
+    "13": "GND",
+    "18": "GND",
+    "23": "GND",
+    "28": "GND",
+    "3": "GND",
+    "33": "GND",
+    "38": "GND",
+    "8": "GND",
+    "4": "HEAT_CTL",
+    "1": "PUMP_CTL",
+    "5": "VALVE_CTL",
+    "14": "ZC",
+    "34": "BTN_LADDER"
+   }
+  },
+  "D3": {
+   "value": "SMF5.0A",
+   "q": "SMF5.0A_C19077497",
+   "pins": {
+    "2": "GND",
+    "1": "BTN_LADDER_CONN"
+   },
+   "lcsc": "C19077497"
+  },
+  "R30": {
+   "value": "100k",
+   "lcsc": "C25803",
+   "pins": {
+    "2": "GND",
+    "1": "BTN_LADDER_CONN"
+   }
+  },
+  "R31": {
+   "value": "42.2k",
+   "lcsc": "C23167",
+   "pins": {
+    "1": "BTN_LADDER_CONN",
+    "2": "SW_POWER"
+   }
+  },
+  "R32": {
+   "value": "13.7k",
+   "lcsc": "C22793",
+   "pins": {
+    "1": "BTN_LADDER_CONN",
+    "2": "SW_STEAM"
+   }
+  },
+  "R33": {
+   "value": "5.76k",
+   "lcsc": "C23070",
+   "pins": {
+    "1": "BTN_LADDER_CONN",
+    "2": "SW_FLUSH"
+   }
+  },
+  "R34": {
+   "value": "1.78k",
+   "lcsc": "C22849",
+   "pins": {
+    "1": "BTN_LADDER_CONN",
+    "2": "SW_BREW"
+   }
+  },
+  "D4": {
+   "value": "WS2812B-Mini",
+   "q": "WS2812B-Mini",
+   "pins": {
+    "1": "+5V",
+    "4": "WS2812_DATA_CONN",
+    "3": "GND",
+    "2": "LED_CHAIN"
+   }
+  },
+  "D5": {
+   "value": "WS2812B-Mini",
+   "q": "WS2812B-Mini",
+   "pins": {
+    "1": "+5V",
+    "3": "GND",
+    "4": "LED_CHAIN"
+   }
+  },
+  "J14": {
+   "value": "Panel pads 4P",
+   "q": "PZ254V-11-04P",
+   "pins": {
+    "1": "+5V",
+    "3": "WS2812_DATA_CONN",
+    "2": "GND",
+    "4": "BTN_LADDER_CONN"
+   }
+  },
+  "J15": {
+   "value": "Switch pads 3P",
+   "q": "2.54mm 1x3 pin header",
+   "pins": {
+    "2": "GND",
+    "1": "SW_POWER",
+    "3": "SW_STEAM"
+   }
+  },
+  "J16": {
+   "value": "Switch pads 3P",
+   "q": "2.54mm 1x3 pin header",
+   "pins": {
+    "2": "GND",
+    "1": "SW_FLUSH",
+    "3": "SW_BREW"
+   }
+  },
+  "C2": {
+   "value": "22uF",
+   "lcsc": "C72502",
+   "pins": {
+    "1": "+5V",
+    "2": "GND"
+   }
+  }
+ }
+}

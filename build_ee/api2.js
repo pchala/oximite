@@ -1,0 +1,1 @@
+const o={}; for(const k of ['importLibrary','extractLibInfo']) o[k]=eda.sys_FileManager[k].toString().slice(0,600); o.fpc=eda.lib_Footprint.create.toString().slice(0,500); o.fpu=eda.lib_Footprint.updateDocumentSource.toString().slice(0,500); o.dev=eda.lib_Device.create.toString().slice(0,500); o.devm=eda.lib_Device.modify.toString().slice(0,500); return o;  

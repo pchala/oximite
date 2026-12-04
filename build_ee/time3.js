@@ -1,0 +1,11 @@
+const t = [];
+t.push(JSON.stringify(await eda.dmt_SelectControl.getCurrentDocumentInfo ? await eda.dmt_SelectControl.getCurrentDocumentInfo() : 'n/a').slice(0, 300));
+await eda.dmt_EditorControl.openDocument('43af0b21ea7d8816');
+await new Promise(r => setTimeout(r, 3000));
+const cs = await eda.sch_PrimitiveComponent.getAll();
+t.push('before ' + cs.length);
+const r = await eda.sch_PrimitiveComponent.delete(cs[0].primitiveId);
+t.push('ret ' + r);
+await new Promise(r => setTimeout(r, 1000));
+t.push('after ' + (await eda.sch_PrimitiveComponent.getAll()).length);
+return t;

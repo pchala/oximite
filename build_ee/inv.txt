@@ -1,0 +1,18 @@
+
+invoke
+
+Invoke a registered function by extension id + name (source runs on the editor command space; extUuid defaults to eda). ok:true means the code ran, not that the operation succeeded
+
+Usage:
+  easyeda-pro invoke --session <value> [--code <value>] [--fn <value>] [--args <value>] [--ext-uuid <value>] [--timeout <value>] [--code-file <value>]
+
+Options:
+  --session  Session id (string, or positive integer)
+  --code  Source snippet (string; async function body), reads args via __CLI__.args. Its return value is reported as-is, so a top-level ok:true (and exit code 0) only means the code ran, not that the operation succeeded: validate the business result in the source itself and throw when it does not hold. Keep it small: the OS command-line length limit (~32 KB on Windows) is enforced before this CLI starts, so an oversized --code fails at spawn with ENAMETOOLONG and no JSON envelope; pass large or generated sources through --code-file instead.
+  --fn  Function name (default: run)
+  --args  Call arguments as a JSON object (e.g. '{"a":1}'), exposed to the source as __CLI__.args. Non-object values are rejected on the CLI (INVALID_ARGS); arrays are rejected over MCP (VALIDATION_ERROR). Omit --args to leave __CLI__.args undefined (not {})
+  --ext-uuid  Extension id (default: eda)
+  --timeout  Invocation budget in ms (integer, 1-86400000; default 60000). On expiry the CLI gives up waiting and returns REQUEST_TIMEOUT; the code is NOT interrupted and may keep running, its late result is discarded (see error.cause.executionState)
+  --code-file  Read source from a file instead of --code (use `-` for stdin); the right choice for large or generated sources, which the OS command-line length limit rejects at spawn
+
+Global flags: see "easyeda-pro --help"

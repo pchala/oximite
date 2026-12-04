@@ -1,0 +1,1 @@
+const l=await eda.lib_LibrariesList.getAllLibrariesList(); const c=(await eda.pcb_PrimitiveComponent.getAll()).find(x=>x.getState_Designator()==='T1'); const fp=c.getState_Footprint?c.getState_Footprint():null; let src=null; try{src=await eda.lib_Footprint.getDocumentSource(fp.uuid, fp.libraryUuid);}catch(e){src=String(e);} return {l,fp,src:String(src).slice(0,3000)};  
