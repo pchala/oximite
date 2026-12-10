@@ -14,6 +14,7 @@ use oximite_proto::model::{
 };
 use oximite_proto::protocol::{ApiCommand, DeviceEvent, DeviceMsg, RxFramer, PROTO_VER};
 
+use crate::logs::RunInfo;
 use crate::store::{ControlStore, LogTag};
 
 const DEFAULT_TELEMETRY_PORT: u16 = 8080;
@@ -145,12 +146,32 @@ impl ClientHandle {
     }
 
     pub fn send_run_profile(&self, profile: &BrewProfile) {
+        if let Ok(mut st) = self.store.lock() {
+            st.pending_run = Some(RunInfo {
+                slot: None,
+                name: profile.name.to_string(),
+                profile: Some(profile.clone()),
+            });
+        }
         let mut c = ApiCommand::simple("profile");
         c.profile = Some(profile.clone());
         self.post_cmd(&format!("profile({})", profile.name.as_str()), &c);
     }
 
     pub fn send_run_slot(&self, slot: u8) {
+        if let Ok(mut st) = self.store.lock() {
+            let name = st
+                .profiles
+                .iter()
+                .find(|h| h.slot == slot)
+                .map(|h| h.name.to_string())
+                .unwrap_or_default();
+            st.pending_run = Some(RunInfo {
+                slot: Some(slot),
+                name,
+                profile: None,
+            });
+        }
         let mut c = ApiCommand::simple("run_slot");
         c.slot = Some(slot);
         self.post_cmd(&format!("run_slot({slot})"), &c);

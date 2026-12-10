@@ -11,6 +11,8 @@ use oximite_proto::model::{BrewProfile, MachineState, ProfileHeaderOwned, Public
 use oximite_proto::protocol::{DeviceEvent, TelemetryFrame, WireTick};
 use serde::{Deserialize, Serialize};
 
+use crate::logs::{unique_log_path, write_log, LogMeta, RunInfo};
+
 pub const MAX_SAMPLES: usize = 90_000; // 30 min at 50 Hz
 pub const MAX_LOGS: usize = 2_000;
 
@@ -128,6 +130,15 @@ pub struct ControlStore {
     pub latest: Option<TelemetrySample>,
     /// Directory for per-shot JSONL files. `None` disables autosave.
     pub autosave_dir: Option<PathBuf>,
+    /// Comment written into the header of the next saved log.
+    pub pending_comment: String,
+    /// Profile sent by the last run command. Written into the next saved log.
+    pub pending_run: Option<RunInfo>,
+    /// Path of the newest autosaved log.
+    pub last_saved: Option<PathBuf>,
+    /// Counts autosaved logs. The UI uses it to refresh its file list.
+    pub saved_seq: u64,
+    active_settings: Option<PublicSettings>,
     session_start: Instant,
     base_device_ms: Option<u32>,
     last_seq: Option<u32>,
@@ -169,6 +180,11 @@ impl ControlStore {
             last_ping_rtt_ms: None,
             latest: None,
             autosave_dir: None,
+            pending_comment: String::new(),
+            pending_run: None,
+            last_saved: None,
+            saved_seq: 0,
+            active_settings: None,
             session_start: now,
             base_device_ms: None,
             last_seq: None,
@@ -208,10 +224,34 @@ impl ControlStore {
         let Some(dir) = self.autosave_dir.clone() else {
             return;
         };
-        let path = dir.join(shot_file_name(Local::now()));
+        let now = Local::now();
+        let duration_s = match (samples.first(), samples.last()) {
+            (Some(a), Some(b)) => b.t_s - a.t_s,
+            _ => 0.0,
+        };
+        let started = now - chrono::Duration::milliseconds((duration_s * 1000.0) as i64);
+        let run = self.pending_run.take();
+        let meta = LogMeta {
+            started_at: started.to_rfc3339(),
+            comment: comment_for(std::mem::take(&mut self.pending_comment), run.is_some()),
+            endpoint: self.endpoint.clone(),
+            settings: self
+                .active_settings
+                .take()
+                .or_else(|| self.settings.clone()),
+            run,
+            samples: samples.len(),
+            duration_s,
+            volume_ml: samples.last().map_or(0.0, |s| f64::from(s.frame.vol)),
+        };
+        let path = unique_log_path(&dir, started);
         let result = std::fs::create_dir_all(&dir)
             .map_err(|e| format!("create {}: {e}", dir.display()))
-            .and_then(|()| export_samples_jsonl(samples, &path));
+            .and_then(|()| write_log(&path, &meta, samples));
+        if result.is_ok() {
+            self.last_saved = Some(path.clone());
+            self.saved_seq += 1;
+        }
         match result {
             Ok(n) => self.add_log(
                 LogTag::Settings,
@@ -297,6 +337,9 @@ impl ControlStore {
         let is_shot_state = matches!(frame.st, 1 | 4);
         let was_shot_state = matches!(self.last_st, 1 | 4);
         if is_shot_state {
+            if self.active_shot.is_none() {
+                self.active_settings = self.settings.clone();
+            }
             let buf = self.active_shot.get_or_insert_with(Vec::new);
             buf.push(sample);
         } else if was_shot_state {
@@ -397,9 +440,15 @@ pub fn export_samples_csv(samples: &[TelemetrySample], path: &Path) -> Result<us
     Ok(samples.len())
 }
 
-/// Names a shot file `year_month_day_hh_mm.jsonl`.
-pub fn shot_file_name(now: DateTime<Local>) -> String {
-    now.format("%Y_%m_%d_%H_%M.jsonl").to_string()
+/// Comment for logs of brews started on the machine, not from the app or MCP.
+pub const MANUAL_RUN_COMMENT: &str = "Manual run";
+
+fn comment_for(pending: String, started_from_app: bool) -> String {
+    if pending.is_empty() && !started_from_app {
+        MANUAL_RUN_COMMENT.to_string()
+    } else {
+        pending
+    }
 }
 
 pub fn import_samples_jsonl(path: &Path) -> Result<LoadedTrace, String> {
@@ -472,13 +521,6 @@ mod tests {
     }
 
     #[test]
-    fn shot_file_name_format() {
-        use chrono::TimeZone;
-        let t = Local.with_ymd_and_hms(2026, 3, 7, 9, 5, 0).unwrap();
-        assert_eq!(shot_file_name(t), "2026_03_07_09_05.jsonl");
-    }
-
-    #[test]
     fn brew_samples_follow_active_then_last_shot() {
         let mut store = ControlStore::new("127.0.0.1:8080");
         assert!(store.brew_samples().is_empty());
@@ -499,12 +541,19 @@ mod tests {
         let _ = std::fs::remove_dir_all(&dir);
         let mut store = ControlStore::new("127.0.0.1:8080");
         store.autosave_dir = Some(dir.clone());
+        store.pending_comment = "try kp 10".into();
         store.on_tick(mk_frame(1, 1000, 92.0, 1, 1.0));
         store.on_tick(mk_frame(2, 1020, 92.0, 0, 1.0));
-        let files: Vec<_> = std::fs::read_dir(&dir).unwrap().flatten().collect();
+        let files = crate::logs::list_log_files(&dir);
         assert_eq!(files.len(), 1);
-        let name = files[0].file_name().to_string_lossy().into_owned();
-        assert!(name.ends_with(".jsonl") && name.len() == "2026_03_07_09_05.jsonl".len());
+        let log = crate::logs::read_log(&files[0]).unwrap();
+        assert_eq!(log.meta.comment, "try kp 10");
+        assert_eq!(comment_for(String::new(), false), "Manual run");
+        assert_eq!(comment_for(String::new(), true), "");
+        assert!(!log.meta.started_at.is_empty());
+        assert_eq!(log.samples.len(), 1);
+        assert!(store.pending_comment.is_empty());
+        assert_eq!(store.saved_seq, 1);
         let _ = std::fs::remove_dir_all(&dir);
     }
 

@@ -10,6 +10,7 @@ use oximite_proto::model::{
 };
 
 use crate::client::ClientHandle;
+use crate::logs::{list_log_files, read_log, set_comment, LoadedLog};
 use crate::ota::{sha256_hex, upload_firmware, SharedProgress};
 use crate::plot::{render_comparison_panels, render_live_3panel, PlotViewport};
 use crate::store::{
@@ -140,6 +141,16 @@ pub struct OximiteControlApp {
     fw_file: Option<(String, Arc<Vec<u8>>)>,
     fw_progress: SharedProgress,
     fw_uploading: bool,
+
+    // Saved log browser on the Live tab
+    log_files: Vec<std::path::PathBuf>,
+    log_files_seq: Option<u64>,
+    /// Index into `log_files`. `None` shows the live brew.
+    log_index: Option<usize>,
+    viewed_log: Option<LoadedLog>,
+    viewed_error: Option<String>,
+    comment_draft: String,
+    show_meta_settings: bool,
 }
 
 pub fn apply_theme(ctx: &egui::Context) {
@@ -217,6 +228,13 @@ impl OximiteControlApp {
             fw_file: None,
             fw_progress: SharedProgress::default(),
             fw_uploading: false,
+            log_files: Vec::new(),
+            log_files_seq: None,
+            log_index: None,
+            viewed_log: None,
+            viewed_error: None,
+            comment_draft: String::new(),
+            show_meta_settings: false,
         }
     }
 
@@ -322,6 +340,10 @@ impl eframe::App for OximiteControlApp {
         }
 
         self.copy_received_image();
+        self.refresh_log_files();
+        if self.active_tab == AppTab::LiveGraphs {
+            self.handle_log_keys(ui.ctx());
+        }
         self.render_top_bar(ui, &snap);
         self.render_status_bar(ui, &snap);
 
@@ -812,14 +834,184 @@ impl OximiteControlApp {
                     .inner_margin(MAIN_PANEL_MARGIN),
             )
             .show(ui, |ui| {
+                self.render_log_header(ui);
                 self.live_rect = ui.max_rect();
-                render_live_3panel(
-                    ui,
-                    &snap.brew_samples,
-                    &mut self.brew_viewport,
-                    self.show_stats,
-                );
+                let samples = match &self.viewed_log {
+                    Some(log) if self.log_index.is_some() => &log.samples,
+                    _ => &snap.brew_samples,
+                };
+                render_live_3panel(ui, samples, &mut self.brew_viewport, self.show_stats);
             });
+    }
+
+    /// Reloads the file list when a new log was saved or the directory changed.
+    fn refresh_log_files(&mut self) {
+        let (dir, seq) = match self.store.lock() {
+            Ok(st) => (st.autosave_dir.clone(), st.saved_seq),
+            Err(_) => return,
+        };
+        if self.log_files_seq == Some(seq) {
+            return;
+        }
+        self.log_files_seq = Some(seq);
+        let current = self.log_index.and_then(|i| self.log_files.get(i).cloned());
+        self.log_files = dir.map(|d| list_log_files(&d)).unwrap_or_default();
+        self.log_index = current.and_then(|p| self.log_files.iter().position(|f| *f == p));
+        if self.log_index.is_none() {
+            self.viewed_log = None;
+        }
+    }
+
+    fn select_log(&mut self, index: Option<usize>) {
+        self.log_index = index;
+        self.viewed_error = None;
+        self.viewed_log = None;
+        let Some(path) = index.and_then(|i| self.log_files.get(i)) else {
+            self.log_index = None;
+            return;
+        };
+        match read_log(path) {
+            Ok(log) => {
+                self.comment_draft = log.meta.comment.clone();
+                self.brew_viewport.auto_follow = true;
+                self.viewed_log = Some(log);
+            }
+            Err(e) => self.viewed_error = Some(e),
+        }
+    }
+
+    /// Left goes to an older log. Right goes to a newer log, then back to live.
+    fn handle_log_keys(&mut self, ctx: &egui::Context) {
+        if ctx.egui_wants_keyboard_input() || self.log_files.is_empty() {
+            return;
+        }
+        let (older, newer) = ctx.input(|i| {
+            (
+                i.key_pressed(egui::Key::ArrowLeft) || i.key_pressed(egui::Key::ArrowUp),
+                i.key_pressed(egui::Key::ArrowRight) || i.key_pressed(egui::Key::ArrowDown),
+            )
+        });
+        let last = self.log_files.len() - 1;
+        if older {
+            self.select_log(Some(self.log_index.map_or(last, |i| i.saturating_sub(1))));
+        } else if newer {
+            match self.log_index {
+                Some(i) if i < last => self.select_log(Some(i + 1)),
+                Some(_) => self.select_log(None),
+                None => {}
+            }
+        }
+    }
+
+    fn render_log_header(&mut self, ui: &mut egui::Ui) {
+        let total = self.log_files.len();
+        egui::Frame::new()
+            .fill(COLOR_CARD_BG)
+            .stroke(Stroke::new(1.0, COLOR_BORDER))
+            .corner_radius(4.0)
+            .inner_margin(6.0)
+            .show(ui, |ui| {
+                ui.set_width(ui.available_width());
+                ui.horizontal(|ui| {
+                    let idx = self.log_index;
+                    if ui
+                        .add_enabled(total > 0 && idx != Some(0), egui::Button::new("<"))
+                        .on_hover_text("Older log (Left arrow)")
+                        .clicked()
+                    {
+                        self.select_log(Some(idx.map_or(total - 1, |i| i - 1)));
+                    }
+                    if ui
+                        .add_enabled(idx.is_some(), egui::Button::new(">"))
+                        .on_hover_text("Newer log, then live (Right arrow)")
+                        .clicked()
+                    {
+                        match idx {
+                            Some(i) if i + 1 < total => self.select_log(Some(i + 1)),
+                            _ => self.select_log(None),
+                        }
+                    }
+                    let title = match (&self.viewed_log, idx) {
+                        (Some(log), Some(i)) => format!("Log {}/{total}: {}", i + 1, log.id),
+                        _ => format!("Live / last brew ({total} saved logs, use arrow keys)"),
+                    };
+                    ui.label(RichText::new(title).strong().color(COLOR_HEALTH));
+                    if let Some(e) = &self.viewed_error {
+                        ui.label(RichText::new(e).color(COLOR_WARN));
+                    }
+                });
+                if self.log_index.is_none() {
+                    return;
+                }
+                let Some(log) = self.viewed_log.clone() else {
+                    return;
+                };
+                let m = &log.meta;
+                ui.horizontal_wrapped(|ui| {
+                    let when = if m.started_at.is_empty() {
+                        "no timestamp (old log)"
+                    } else {
+                        m.started_at.as_str()
+                    };
+                    ui.label(format!(
+                        "{when} | {:.1} s | {:.1} ml | {} samples",
+                        m.duration_s,
+                        m.volume_ml,
+                        log.samples.len()
+                    ));
+                    if let Some(run) = &m.run {
+                        let slot = run.slot.map_or(String::new(), |s| format!(" (slot {s})"));
+                        ui.label(format!("| Profile: {}{slot}", run.name));
+                    }
+                });
+                if let Some(s) = &m.settings {
+                    let p = |n: &str, k: &oximite_proto::model::PidSettings| {
+                        format!("{n} {:.2}/{:.2}/{:.2}", k.kp, k.ki, k.kd)
+                    };
+                    ui.label(
+                        RichText::new(format!(
+                            "Temp PID {} | Pump PID {} | FF {:.0}% | Brew {:.1} C | Offset {:.1} C",
+                            p("", &s.temp_pid).trim(),
+                            p("", &s.pump_pid).trim(),
+                            s.machine.feed_forward_percents,
+                            s.machine.brew_temp,
+                            s.machine.temp_offset,
+                        ))
+                        .color(COLOR_CMD),
+                    );
+                    ui.checkbox(&mut self.show_meta_settings, "All settings");
+                    if self.show_meta_settings {
+                        ui.label(
+                            RichText::new(
+                                serde_json::to_string_pretty(&s.machine).unwrap_or_default(),
+                            )
+                            .monospace()
+                            .size(11.0)
+                            .color(COLOR_DIM_TEXT),
+                        );
+                    }
+                }
+                ui.horizontal(|ui| {
+                    ui.label("Comment:");
+                    ui.add(
+                        egui::TextEdit::singleline(&mut self.comment_draft)
+                            .desired_width(ui.available_width() - 70.0)
+                            .hint_text("free text note"),
+                    );
+                    let dirty = self.comment_draft != m.comment;
+                    if ui.add_enabled(dirty, egui::Button::new("Save")).clicked() {
+                        match set_comment(&log.path, &self.comment_draft) {
+                            Ok(()) => {
+                                if let Some(v) = self.viewed_log.as_mut() {
+                                    v.meta.comment = self.comment_draft.clone();
+                                }
+                            }
+                            Err(e) => self.viewed_error = Some(e),
+                        }
+                    }
+                });
+            });
+        ui.add_space(4.0);
     }
 
     fn request_session_image(&self, ctx: &egui::Context) {

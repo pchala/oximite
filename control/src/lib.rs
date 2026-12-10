@@ -2,6 +2,8 @@
 
 pub mod app;
 pub mod client;
+pub mod logs;
+pub mod mcp;
 pub mod ota;
 pub mod plot;
 pub mod store;

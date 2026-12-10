@@ -54,3 +54,10 @@ Colors interpolate smoothly between measurement and target within a +/-`window` 
 Use the native desktop companion application `oximite-control` (`control/`) for PID tuning and diagnostics. Connect by device IP address or hostname. The app sends commands over HTTP port 80 and reads live telemetry from TCP port 8080 to access synchronized 3-panel live graphs, live PID and machine gain editing, multi-step profile management, automated heater/pump bench sweeps, shot recording/comparison overlays, and the timestamped event log.
 
 The embedded web UI on port 80 remains available for lightweight shot triggering, session brew temperature tweaks, and initial Wi-Fi credential provisioning without external internet access.
+
+## MCP server and run logs
+
+The control app starts an MCP server on http://127.0.0.1:8765/mcp. Set OXIMITE_MCP_ADDR to change the address, or to off to disable it. Tools: get_status, set_settings, run, stop, save_profile, get_profile, list_logs, get_log, compare_logs, set_log_comment, set_next_comment. See decision D-21.
+
+Each saved log starts with a meta line. It holds the start time, a settings snapshot, the profile and a comment. On the Live tab, use the arrow keys to browse saved logs. Edit the comment in the log header.
+
