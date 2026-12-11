@@ -31,7 +31,7 @@ MODES = {
     "open": {"key": "flow", "targets": [1.5, 3.5, 1.5], "act": "fl", "tgt": "tfl"},
     "closed": {"key": "pressure", "targets": [5.0, 9.0, 3.0], "act": "p", "tgt": "tp"},
 }
-BOUNDS = {"kp": (0.01, 50.0), "ki": (0.0, 50.0), "kd": (0.0, 10.0)}
+BOUNDS = {"kp": (0.01, 50.0), "ki": (0.0, 50.0), "kd": (0.0, 0.0)}  # kd stays 0: sensor data is too noisy
 
 
 def make_profile(mode):
@@ -86,7 +86,8 @@ def main():
     args = ap.parse_args()
 
     cur = get_settings()["pump_pid"]
-    start = {k: cur[k] for k in ("kp", "ki", "kd")}
+    start = {k: cur[k] for k in ("kp", "ki")}
+    start["kd"] = 0.0
     evaluate = evaluate_factory(args.mode)
 
     if args.grid:
